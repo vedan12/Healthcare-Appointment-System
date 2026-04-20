@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Your Role</title>
+     <link rel="stylesheet" href="../css/role.css">
+
+ </head>
+
+<body>
+    <div class="container">
+        <h1>I am a...</h1>
+        <div class="options-container">
+            <div class="option-card" onclick="redirectToSignup('patient')">
+                <img src="../assets/patient-icon.png" alt="Patient Icon">
+                <h2>Patient</h2>
+                <p>Book appointments and manage health records</p>
+                <button>Continue as Patient</button>
+            </div>
+
+            <div class="option-card" onclick="redirectToSignup('doctor')">
+                <img src="../assets/doctor-icon.png" alt="Doctor Icon">
+                <h2>Doctor</h2>
+                <p>Manage appointments and interact with patients</p>
+                <button>Continue as Doctor</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function redirectToSignup(role) {
+            localStorage.setItem('signupRole', role);
+            window.location.href = `../signup-${role}.html`;
+        }
+    </script>
+</body>
+</html>

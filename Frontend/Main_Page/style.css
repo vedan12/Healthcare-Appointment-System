@@ -1,0 +1,174 @@
+body {
+    background-color: #c3defb;
+}
+.right{
+    height: 100%;
+    z-index: -1;
+    background-image: url(healthcare.jpg);
+    opacity: 0.15;
+    background-size: contain;
+    position: absolute;
+    right: 0;
+    width: 100%;
+}
+.list {
+    position: fixed;
+    top: 0.4em;
+    left: 0;
+    font-size: 1.7em;
+    border: solid 1.5px;
+    border-radius: 0 10px 0 0;
+    padding: 0.2em;
+}
+
+.chart {
+    position: fixed;
+    height: fit-content;
+    width: 15%;
+    background-color: #92c5fc;
+    padding: 20px;
+    top: 3.5em;
+    left: -20em; /* Initially off-screen */
+    border-radius: 0 30px 30px 0;
+    border: solid black 2px;
+    transition: opacity 1s ease, left 1s ease; /* Smooth transition for opacity and position */
+}
+
+.chart h3 {
+    padding: 0.5em;
+    margin: 5px;
+    color: rgb(24, 17, 5);
+}
+
+.chart h3:hover {
+    color: #000;
+    background-color: #b1d5fc;
+    cursor: pointer;
+    border-radius: 10px;
+    padding: 0.5em;
+}
+.chart-items a {
+    text-decoration: none;
+}
+
+.chart-items i {
+    margin-right: 10px;
+}
+
+.list:hover ~ .chart {
+    animation: appear 0.2s forwards;
+}
+
+.chart:hover {
+    opacity: 1;
+    left: 0;
+}
+
+@keyframes appear {
+    0% {
+        left: -20em;
+        opacity: 0;
+    }
+    100% {
+        left: 0;
+        opacity: 1;
+    }
+}
+.chart h3:active{
+    opacity: 0.5;
+}
+.head{
+    background-color: #d9eafc;
+    width: fit-content;
+    padding: 0.4em;
+    border-radius: 7px;
+}
+ul {
+    display: flex;
+    justify-content: space-around;
+    padding: 0;
+    h3{
+    color: #000;
+    border: solid 1px;
+    padding: 0.5em;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    }
+}
+
+ul a {
+    text-decoration: none;
+}
+
+ul h3:hover {
+    background-color: blue;
+    color: white;
+    cursor: pointer;
+}
+
+ul h3:active {
+    transform: scale(0.97);
+}
+
+.doct-list {
+    display: flex;
+    justify-content: space-around;
+    overflow-x: scroll;
+    gap: 3em;
+    scroll-behavior: smooth;
+}
+
+.doct-list::-webkit-scrollbar {
+    width: 0;
+}
+
+.card {
+    height: 15em;
+    width: 17em;
+    border: solid 1px;
+    flex-shrink: 0;
+    display: flex;
+    backdrop-filter: blur(100px);
+}
+
+.intro {
+    justify-items: center;
+    overflow-y: scroll;
+}
+
+.intro::-webkit-scrollbar {
+    width: 0;
+}
+
+.card .photo {
+    background-color: rgb(3, 149, 254);
+    height: 7em;
+    width: 6em;
+    border: solid 1px;
+    border-radius: 50%;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.ID {
+    margin: 1em;
+}
+.main-content{
+    width: 75%;
+    height: 36em;
+    margin-left: auto;
+    .block{
+        align-content: center;
+        padding: 0;
+        width: 100%;
+        height: 36em;
+        margin-bottom: 3em;
+        border: solid;
+    }
+    overflow-y: scroll;
+    scroll-behavior: smooth;
+}
+.main-content::-webkit-scrollbar {
+    width: 0;
+}

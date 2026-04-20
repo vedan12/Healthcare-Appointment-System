@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Main_Page</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="utility.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="list"><i class="fa-solid fa-list"></i></div>
+    <div class="chart">
+        <div class="chart-items">
+            <a href="#Dashboard">
+                <h3 id="board"><i class="fa-solid fa-table-cells"></i>Dashboard</h3>
+            </a>
+            <a href="#Appointments">
+                <h3><i class="fa-regular fa-calendar-check"></i>Appointments</h3>
+            </a>
+            <a href="#Messages">
+                <h3><i class="fa-regular fa-envelope"></i>Messages</h3>
+            </a>
+            <a href="#Feedback">
+                <h3><i class="fa-regular fa-comments"></i>Feedback</h3>
+            </a>
+            <a href="#Profile">
+                <h3><i class="fa-regular fa-user"></i>Profile</h3>
+            </a>
+            <a href="#Log-Out">
+                <h3><i class="fa-solid fa-arrow-right-from-bracket"></i>Log Out</h3>
+            </a>
+        </div>
+    </div>
+    <div class="right"></div>
+    <div class="main-content">    
+    <div id="Dashboard" class="block">
+        <h3 class="head">Book an Appointments</h3>
+        <h3 class="head">Specialization :</h3>
+        <ul>
+            <a href="#Cardio">
+                <h3>Cardiologist</h3>     
+            </a>
+            <a href="#Ped">
+                <h3>Pediatricians</h3>
+            </a>
+            <a href="#Neu">
+                <h3>Neurologist</h3>
+            </a>
+            <a href="#Der">
+                <h3>Dermatologist</h3>
+            </a>
+        </ul>
+    <h3 class="head">Available Doctors :</h3>
+    <div class="doct-list">
+        <div class="card" id="Cardio">
+            <div class="ID">
+                <div class="photo" style="background-image: url(Dr.-Bharath-Kumar.-G-removebg-preview.png);"></div>
+            <h3>Dr. Bharath Kumar</h3>
+            </div>
+            <div class="intro">          
+                <b>Qualification</b>
+                    <p>MBBS, MD (General Medicine), DNB (Cardiology), FESC, FSCAI.,</p>	
+                <b> Speciality</b>
+                    <p>	Interventional Cardiology</p>
+                <b>Location</b>
+                    <p>	Chennai - Radial Road</p>
+            </div>
+        </div>
+        <div class="card" id="Ped">            
+        <div class="ID">
+            <div class="photo" style="background-image: url(images-removebg-preview\ \(1\).png);"></div>
+        <h3>Dr. R Lakshmi Deepika</h3>
+        </div>
+        <div class="intro">          
+            <b>Qualification</b>
+                <p>MBBS, M D Paediatrics, FELLOWSHIP in Paediatric and Adolescent Endocrinology, Diabetes Education And Learning (IDEAL) Program for Paediatric & Adolescent DiabetesEducators
+                </p>	
+            <b> Speciality</b>
+                <p>	Paediatrician
+                    10+ years experience</p>
+            <b>Location</b>
+                <p>	Apollo Clinic, Electronic City
+
+                    AJMERA INFINITY, Electronics City Phase 1, Bengaluru Urban, Electronic City, Bengaluru, 560100</p>
+        </div>
+    </div>
+        <div class="card" id="Neu">
+        <div class="ID">
+            <div class="photo" style="background-image: url(Dr-Pritika-chary2023-01-04-12_11_29pm-removebg-preview.png);"></div>
+        <h3>Dr. Prithika Chary</h3>
+        </div>
+        <div class="intro">          
+            <b>Qualification</b>
+                <p>M.B.B.S., M.D., D.M., Ph.D., M.N.A.M.S., M.Ch.
+                </p>	
+            <b> Speciality</b>
+                <p>Neurology & Neuroscience Senior Consultant
+                </p>
+            <b>Location</b>
+                <p>Chennai</p>
+        </div>
+    </div>
+        <div class="card" id="Der">
+            <div class="ID">
+                <div class="photo" style="background-image: url(images-removebg-preview\ \(1\)-Dermatologist.png);">
+                </div>
+                <h3>Dr. Deepak Vohra</h3>
+            </div>
+        <div class="intro">          
+            <b>Qualification</b>
+                <p>MBBS, MD (Skin), VD
+                    Dermatologist and Cosmetologist
+                </p>	
+            <b> Speciality</b>
+                <p> He is active in spreading awareness about the facts and myths of skin problems.
+                </p>
+            <b>Location</b>
+                <p>Fortis Flt. Lt. Rajan Dhall Hospital, Vasant Kunj
+                </p>
+        </div>
+    </div>
+    </div>
+    </div>
+    <div id="Appointments" class="block"><h3 class="head">My Appointments</h3>
+        <ul>
+            <a href="#Upcoming">
+                <h3>Upcoming</h3>     
+            </a>
+            <a href="#Past">
+                <h3>Past</h3>
+            </a>
+        </ul>
+        <div class="doct-list">
+            <div class="card" id="Upcoming">
+                <div class="ID">
+                    <div class="photo" style="background-image: url(Dr.-Bharath-Kumar.-G-removebg-preview.png);"></div>
+                <h3>Doctor Name</h3>
+                </div>
+                <div class="intro">          
+                    <b>Qualification</b>
+                        <p>Para</p>	
+                    <b> Speciality</b>
+                        <p>Para</p>
+                    <b>Location</b>
+                        <p>Para</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="ID">
+                    <div class="photo" style="background-image: url(Dr.-Bharath-Kumar.-G-removebg-preview.png);"></div>
+                <h3>Doctor Name</h3>
+                </div>
+                <div class="intro">          
+                    <b>Qualification</b>
+                        <p>Para</p>	
+                    <b> Speciality</b>
+                        <p>Para</p>
+                    <b>Location</b>
+                        <p>Para</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="ID">
+                    <div class="photo" style="background-image: url(Dr.-Bharath-Kumar.-G-removebg-preview.png);"></div>
+                <h3>Doctor Name</h3>
+                </div>
+                <div class="intro">          
+                    <b>Qualification</b>
+                        <p>Para</p>	
+                    <b> Speciality</b>
+                        <p>Para</p>
+                    <b>Location</b>
+                        <p>Para</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="ID">
+                    <div class="photo" style="background-image: url(Dr.-Bharath-Kumar.-G-removebg-preview.png);"></div>
+                <h3>Doctor Name</h3>
+                </div>
+                <div class="intro">          
+                    <b>Qualification</b>
+                        <p>Para</p>	
+                    <b> Speciality</b>
+                        <p>Para</p>
+                    <b>Location</b>
+                        <p>Para</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="ID">
+                    <div class="photo" style="background-image: url(Dr.-Bharath-Kumar.-G-removebg-preview.png);"></div>
+                <h3>Doctor Name</h3>
+                </div>
+                <div class="intro">          
+                    <b>Qualification</b>
+                        <p>Para</p>	
+                    <b> Speciality</b>
+                        <p>Para</p>
+                    <b>Location</b>
+                        <p>Para</p>
+                </div>
+            </div>
+            <div class="card" id="Past">
+                <div class="ID">
+                    <div class="photo" style="background-image: url(Dr.-Bharath-Kumar.-G-removebg-preview.png);"></div>
+                <h3>Doctor Name</h3>
+                </div>
+                <div class="intro">          
+                    <b>Qualification</b>
+                        <p>Para</p>	
+                    <b> Speciality</b>
+                        <p>Para</p>
+                    <b>Location</b>
+                        <p>Para</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="ID">
+                    <div class="photo" style="background-image: url(Dr.-Bharath-Kumar.-G-removebg-preview.png);"></div>
+                <h3>Doctor Name</h3>
+                </div>
+                <div class="intro">          
+                    <b>Qualification</b>
+                        <p>Para</p>	
+                    <b> Speciality</b>
+                        <p>Para</p>
+                    <b>Location</b>
+                        <p>Para</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="ID">
+                    <div class="photo" style="background-image: url(Dr.-Bharath-Kumar.-G-removebg-preview.png);"></div>
+                <h3>Doctor Name</h3>
+                </div>
+                <div class="intro">          
+                    <b>Qualification</b>
+                        <p>Para</p>	
+                    <b> Speciality</b>
+                        <p>Para</p>
+                    <b>Location</b>
+                        <p>Para</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="ID">
+                    <div class="photo" style="background-image: url(Dr.-Bharath-Kumar.-G-removebg-preview.png);"></div>
+                <h3>Doctor Name</h3>
+                </div>
+                <div class="intro">          
+                    <b>Qualification</b>
+                        <p>Para</p>	
+                    <b> Speciality</b>
+                        <p>Para</p>
+                    <b>Location</b>
+                        <p>Para</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="ID">
+                    <div class="photo" style="background-image: url(Dr.-Bharath-Kumar.-G-removebg-preview.png);"></div>
+                <h3>Doctor Name</h3>
+                </div>
+                <div class="intro">          
+                    <b>Qualification</b>
+                        <p>Para</p>	
+                    <b> Speciality</b>
+                        <p>Para</p>
+                    <b>Location</b>
+                        <p>Para</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="Messages" class="block">Messages</div>
+    <div id="Feedback" class="block">Feedback</div>
+    <div id="Profile" class="block">Profile</div>
+    </div>
+</body>
+</html>

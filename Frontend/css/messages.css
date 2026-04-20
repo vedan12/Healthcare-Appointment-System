@@ -1,0 +1,17 @@
+/* Specific styles for the Messages page */
+.card-header {
+    background-color: #007bff;
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 10px 15px;
+    border-bottom: 1px solid #e0e0e0;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.card-body p {
+    font-size: 1rem;
+    color: #555555;
+    line-height: 1.6;
+}

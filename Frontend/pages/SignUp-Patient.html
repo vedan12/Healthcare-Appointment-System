@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Registration</title>
+    <link rel="stylesheet" href="../css/signup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-box">
+            <h2>Patient Registration</h2>
+            <form id="patient-signup-form">
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h3>Personal Information</h3>
+                    <input type="text" name="name" placeholder="Full Name" required>
+                    <input type="tel" name="mobile_number" placeholder="Mobile Number" required>
+                    <input type="number" name="age" placeholder="Age" min="1" max="120" required>
+                    
+                    <div class="form-row">
+                        <select name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        
+                        <select name="blood_group" required>
+                            <option value="">Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Health Information -->
+                <div class="form-section">
+                    <h3>Health Information</h3>
+                    <div class="form-row">
+                        <input type="number" name="weight" placeholder="Weight (kg)" min="1" max="300" required>
+                        <input type="text" name="height" placeholder="Height (cm)" min="30" max="300">
+                    </div>
+                    <textarea name="medical_history" placeholder="Medical History (optional)" rows="3"></textarea>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="form-section">
+                    <h3>Contact Information</h3>
+                    <textarea name="address" placeholder="Full Address" required rows="3"></textarea>
+                    <input type="email" name="email" placeholder="Email" required>
+                </div>
+
+                <!-- Account Security -->
+                <div class="form-section">
+                    <h3>Account Security</h3>
+                    <input type="password" name="password" placeholder="Password" required>
+                    <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+                </div>
+
+                <button type="submit">Complete Registration</button>
+            </form>
+            <p class="toggle-text">Already have an account? 
+                <a href="login.html" class="toggle-link">Login</a>
+            </p>
+        </div>
+    </div>
+      
+<script>
+    document.getElementById('patient-signup-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // 1. Collect form data
+      const formData = {
+        name: e.target.name.value,
+        mobile_number: e.target.mobile_number.value,
+        age: e.target.age.value,
+        gender: e.target.gender.value,
+        blood_group: e.target.blood_group.value,
+        weight: e.target.weight.value,
+        height: e.target.height.value,
+        medical_history: e.target.medical_history.value,
+        address: e.target.address.value,
+        email: e.target.email.value
+      };
+  
+      try {
+        // 2. Send to backend
+        const response = await fetch('http://localhost:5001/api/patients', {
+          method: 'POST',
+          headers: { 
+            'Content-Type': 'application/json' 
+          },
+          body: JSON.stringify(formData)
+        });
+  
+        // 3. Handle response
+        const result = await response.json();
+        if (response.ok) {
+          alert(`Success! Patient ID: ${result.patientId}`);
+          e.target.reset(); // Clear form
+        } else {
+          throw new Error(result.error || 'Registration failed');
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        alert(`Error: ${error.message}`);
+      }
+    });
+  </script>
+</body>
+</html>

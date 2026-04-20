@@ -1,0 +1,27 @@
+/* Specific styles for the Profile page */
+.card-body p {
+    margin-bottom: 10px;
+    font-size: 1rem;
+    color: #333333;
+}
+
+.btn-outline-primary {
+    color: #007bff;
+    border: 1px solid #007bff;
+    background-color: transparent;
+}
+
+.btn-outline-primary:hover {
+    color: #ffffff;
+    background-color: #007bff;
+}
+
+/* Profile Section */
+.card.profile {
+    border-left: 5px solid #8e44ad;
+}
+
+.card.profile .card-header {
+    background-color: #8e44ad;
+    color: white;
+}

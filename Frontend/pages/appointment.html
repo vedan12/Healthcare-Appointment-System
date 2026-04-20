@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthConnect | Appointments</title>
+    <link rel="stylesheet" href="../css/shared.css">
+    <link rel="stylesheet" href="../css/appointment.css">
+    <style>
+        /* General Styling for Appointment Cards */
+        .appointment-section {
+            margin-top: 20px;
+        }
+
+        .appointment-card {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background-color: #fff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .appointment-card .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: bold;
+            padding: 10px;
+            border-radius: 10px 0 0 10px;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .appointment-card .card-body {
+            flex: 1;
+            padding-left: 15px;
+        }
+
+        .appointment-card h5 {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .appointment-card p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+
+        .appointment-card .text-end button {
+            margin-left: 5px;
+        }
+
+        /* Add hover effect */
+        .appointment-card:hover {
+            background-color: #f9f9f9;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Styling for Upcoming and Past Appointments */
+        .appointment-card.upcoming .card-header {
+            background-color: var(--primary-color);
+        }
+
+        .appointment-card.past .card-header {
+            background-color: var(--secondary-color);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container appointment-section">
+        <h2 class="mb-4">My Appointments</h2>
+        <div class="appointment-card upcoming">
+            <div class="card-header">Upcoming Appointments</div>
+            <div class="card-body">
+                <h5>Dr. Michael Chen</h5>
+                <p>Specialty: Cardiology</p>
+                <p>Date: Today, 2:30 PM</p>
+                <p>Location: Main Hospital, Room 412</p>
+            </div>
+        </div>
+        <div class="appointment-card past">
+            <div class="card-header">Past Appointments</div>
+            <div class="card-body">
+                <h5>Dr. Emily Rodriguez</h5>
+                <p>Specialty: Pediatrics</p>
+                <p>Date: June 1, 2023</p>
+                <p>Location: Children's Clinic</p>
+            </div>
+        </div>
+        <div class="card appointments">
+            <div class="card-header">Appointments</div>
+            <div class="card-body">
+                <h5>Dr. Michael Chen</h5>
+                <p>Specialty: Cardiology</p>
+                <p>Date: Today, 2:30 PM</p>
+                <p>Location: Main Hospital, Room 412</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Registration</title>
+    <link rel="stylesheet" href="../css/signup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-box">
+            <h2>Doctor Registration</h2>
+            <form id="doctor-signup-form">
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h3>Personal Information</h3>
+                    <input type="text" id="name" name="name" placeholder="Full Name" required>
+                    <input type="tel" id="contact" name="contact" placeholder="Contact Number" pattern="[0-9]{10,15}" required>
+                </div>
+
+                <!-- Professional Information -->
+                <div class="form-section">
+                    <h3>Professional Information</h3>
+                    <input type="text" id="qualification" name="qualification" placeholder="Qualifications" required>
+                    <input type="text" id="specialization" name="specialization" placeholder="Specialization" required>
+                </div>
+
+                <!-- Practice Information -->
+                <div class="form-section">
+                    <h3>Practice Details</h3>
+                    <input type="text" id="location" name="location" placeholder="Clinic/Hospital Location" required>
+                    <select id="availability" name="availability" required>
+                        <option value="">Select Availability</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                    </select>
+                </div>
+
+                <!-- Account Security -->
+                <div class="form-section">
+                    <h3>Account Security</h3>
+                    <input type="email" id="email" name="email" placeholder="Email" required>
+                    <input type="password" id="password" name="password" placeholder="Password" minlength="8" required>
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm Password" required>
+                </div>
+
+                <button type="submit">Complete Registration</button>
+            </form>
+            <p class="toggle-text">Already have an account? 
+                <a href="login.html" class="toggle-link">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('doctor-signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Client-side validation
+            if (document.getElementById('password').value !== 
+                document.getElementById('confirm_password').value) {
+                alert('Passwords do not match!');
+                return;
+            }
+
+            const formData = {
+                name: document.getElementById('name').value,
+                contact: document.getElementById('contact').value,
+                qualification: document.getElementById('qualification').value,
+                specialization: document.getElementById('specialization').value,
+                availability: document.getElementById('availability').value,
+                location: document.getElementById('location').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+                confirm_password: document.getElementById('confirm_password').value
+            };
+
+            try {
+                const response = await fetch('http://localhost:5001/api/doctors', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(result.error || 'Registration failed');
+                }
+
+                alert(`Registration successful! Doctor ID: ${result.doctorId}`);
+                window.location.href = 'login.html';
+            } catch (error) {
+                console.error('Error:', error);
+                alert(error.message || 'Registration failed. Please try again.');
+            }
+        });
+    </script>
+</body>
+</html>

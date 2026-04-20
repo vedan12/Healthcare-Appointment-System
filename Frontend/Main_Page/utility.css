@@ -1,0 +1,16 @@
+.center{
+    justify-items: center;
+}
+.bor{
+    border: 40px;
+    border-color: black;
+}
+.flex{
+    display: flex;
+}
+.gap{
+    gap: 50px;
+}
+.padl0{
+    padding-right: 0;
+}

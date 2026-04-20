@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthConnect | Patient Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/shared.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+        }
+
+        .sidebar {
+            background-color: var(--dark-color);
+            color: white;
+            height: 100vh;
+            position: fixed;
+        }
+
+        .sidebar .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 5px;
+            border-radius: 5px;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .sidebar .nav-link i {
+            margin-right: 10px;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            border: none;
+        }
+
+        .card-header {
+            background-color: white;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            font-weight: 600;
+        }
+
+        .appointment-card {
+            border-left: 5px solid var(--primary-color);
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .appointment-card.urgent {
+            border-left: 5px solid var(--accent-color);
+        }
+
+        .appointment-card h5 {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .appointment-card p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+
+        .appointment-card .text-end button {
+            margin-left: 5px;
+        }
+
+        .appointment-card:hover {
+            background-color: #f9f9f9;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+
+        .welcome-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 15px;
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-card .number {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .stat-card .label {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+                <div class="text-center py-4">
+                    <h4>HealthConnect</h4>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="dashboard.html">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/appointment.html">
+                            <i class="fas fa-calendar-check"></i> Appointments
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/messages.html">
+                            <i class="fas fa-envelope"></i> Messages
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/feedback.html">
+                            <i class="fas fa-comments"></i> Feedback
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/profile.html">
+                            <i class="fas fa-user"></i> Profile
+                        </a>
+                    </li>
+                    <li class="nav-item mt-4">
+                        <a class="nav-link" href="#" id="logout-link">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+                <!-- Welcome Header -->
+                <div class="welcome-header">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h2>Welcome back, Sarah Johnson!</h2>
+                            <p class="mb-0">Here's what's happening with your healthcare today</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <button class="btn btn-light">
+                                <i class="fas fa-plus me-2"></i>New Appointment
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Row -->
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="card stat-card">
+                            <i class="fas fa-calendar-check"></i>
+                            <div class="number">3</div>
+                            <div class="label">Upcoming Appointments</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stat-card">
+                            <i class="fas fa-file-medical"></i>
+                            <div class="number">12</div>
+                            <div class="label">Medical Records</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stat-card">
+                            <i class="fas fa-prescription"></i>
+                            <div class="number">5</div>
+                            <div class="label">Active Prescriptions</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card stat-card">
+                            <i class="fas fa-bell"></i>
+                            <div class="number">2</div>
+                            <div class="label">New Notifications</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Appointments and Quick Actions -->
+                <div class="row">
+                    <!-- Upcoming Appointments Section -->
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span><i class="fas fa-calendar-alt me-2"></i>Upcoming Appointments</span>
+                                <a href="#" class="btn btn-sm btn-outline-primary">View All</a>
+                            </div>
+                            <div class="card-body">
+                                <!-- Appointment Card -->
+                                <div class="card appointment-card mb-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h5 class="card-title">Dr. Michael Chen</h5>
+                                                <p class="card-text mb-1"><i
+                                                        class="fas fa-stethoscope me-2"></i>Cardiology</p>
+                                                <p class="card-text mb-1"><i class="fas fa-clock me-2"></i>Today, 2:30
+                                                    PM</p>
+                                                <p class="card-text"><i class="fas fa-map-marker-alt me-2"></i>Main
+                                                    Hospital, Room 412</p>
+                                            </div>
+                                            <div class="text-end">
+                                                <button class="btn btn-sm btn-outline-secondary me-2"><i
+                                                        class="fas fa-edit"></i></button>
+                                                <button class="btn btn-sm btn-outline-danger"><i
+                                                        class="fas fa-times"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Add more appointment cards as needed -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions Section -->
+                    <div class="col-md-4">
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <i class="fas fa-bolt me-2"></i>Quick Actions
+                            </div>
+                            <div class="card-body">
+                                <a href="pages/appointment.html" class="btn btn-primary w-100 mb-2">
+                                    <i class="fas fa-plus me-2"></i>Book New Appointment
+                                </a>
+                                <a href="pages/medical-records.html" class="btn btn-outline-primary w-100 mb-2">
+                                    <i class="fas fa-file-medical me-2"></i>View Medical Records
+                                </a>
+                                <a href="pages/notifications.html" class="btn btn-outline-primary w-100 mb-2">
+                                    <i class="fas fa-bell me-2"></i>View Notifications
+                                </a>
+                                <a href="pages/profile.html" class="btn btn-outline-primary w-100">
+                                    <i class="fas fa-user me-2"></i>Manage Profile
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Authentication Check
+        document.addEventListener('DOMContentLoaded', function () {
+            const userData = localStorage.getItem('currentUser');
+            if (!userData) {
+                // Redirect to login if no user is found
+                window.location.href = "login.html";
+                return;
+            }
+
+            // Parse the user data
+            const currentUser = JSON.parse(userData);
+
+            // Display a welcome message
+            document.querySelector('.welcome-header h2').textContent = `Welcome back, ${currentUser.name}!`;
+
+            const appointments = [
+                { doctor: "Dr. Michael Chen", specialty: "Cardiology", time: "Today, 2:30 PM", location: "Main Hospital, Room 412" },
+                { doctor: "Dr. Emily Rodriguez", specialty: "Pediatrics", time: "Tomorrow, 10:00 AM", location: "Children's Clinic, Room 205" }
+            ];
+
+            const appointmentContainer = document.querySelector('.card-body');
+            appointments.forEach(appointment => {
+                const card = document.createElement('div');
+                card.className = 'card appointment-card mb-3';
+                card.innerHTML = `
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h5 class="card-title">${appointment.doctor}</h5>
+                                <p class="card-text mb-1"><i class="fas fa-stethoscope me-2"></i>${appointment.specialty}</p>
+                                <p class="card-text mb-1"><i class="fas fa-clock me-2"></i>${appointment.time}</p>
+                                <p class="card-text"><i class="fas fa-map-marker-alt me-2"></i>${appointment.location}</p>
+                            </div>
+                            <div class="text-end">
+                                <button class="btn btn-sm btn-outline-secondary me-2"><i class="fas fa-edit"></i></button>
+                                <button class="btn btn-sm btn-outline-danger"><i class="fas fa-times"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                appointmentContainer.appendChild(card);
+            });
+        });
+
+        // Logout functionality
+        document.querySelector('.sidebar .nav-link[href="#"]').addEventListener('click', function (e) {
+            e.preventDefault();
+            sessionStorage.removeItem('currentUser');
+            window.location.href = "login.html";
+        });
+
+        document.querySelector('#logout-link').addEventListener('click', function (e) {
+            e.preventDefault();
+            sessionStorage.removeItem('currentUser');
+            window.location.href = "login.html";
+        });
+    </script>
+</body>
+
+</html>
